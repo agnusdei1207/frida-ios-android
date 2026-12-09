@@ -2,7 +2,7 @@
 
 Frida로 요청이 만들어지는 곳을 보고, Burp에서 요청·응답을 읽고 수정합니다. 맥이 Wi-Fi를 만들고 아이폰을 그 Wi-Fi에 붙인 구조입니다.
 
-현재 상태: 셋팅, CA 신뢰, pinning 우회, Frida attach/spawn, Burp 복호화까지 확인됨. `youtubei.googleapis.com` 응답이 protobuf로 보입니다.
+현재 상태: 셋팅, CA 신뢰, pinning 우회, Frida attach/spawn, Burp 복호화까지 확인됨. 대상 API 응답이 protobuf로 보입니다.
 
 ## 1. 셋팅
 
@@ -39,7 +39,7 @@ killall frida-server
 `frida-ls-devices`는 USB/로컬 기기만 보여 네트워크 아이폰은 안 나옵니다. `-U`는 USB 전용이라 쓰지 않습니다. 네트워크는 `-H <주소>`입니다.
 
 ```zsh
-frida-ps -H 192.168.2.3 -ai | grep youtube
+frida-ps -H 192.168.2.3 -ai
 ```
 
 PID는 앱 재실행마다 바뀌므로 매번 다시 확인합니다.
@@ -57,12 +57,13 @@ CA 설치: Safari에서 `http://192.168.2.1:8080/cert`. `http://burp`는 안 뜰
 pinning: 구글 앱은 인증서 고정이 있어 CA만 설치하면 요청이 안 보일 수 있습니다.
 
 ```zsh
-objection -g com.google.ios.youtube explore --startup-command "ios sslpinning disable"
+BUNDLE="com.example.app"
+objection -g "$BUNDLE" explore --startup-command "ios sslpinning disable"
 ```
 
 대안은 `frida-multiple-unpinning`을 `--script`로 실행하거나 탈옥 트윅 `SSLKillSwitch2`입니다.
 
-확인: HTTP history에 `youtubei.googleapis.com`이 찍히면 성공입니다. 복호화된 요청·응답이 보인다는 건 피닝이 안 먹는 상태라는 뜻입니다. 피닝이 살아있으면 앱이 인증서를 거부해 Burp에 요청이 안 보입니다.
+확인: HTTP history에 대상 API 요청이 찍히면 성공입니다. 복호화된 요청·응답이 보인다는 건 피닝이 안 먹는 상태라는 뜻입니다. 피닝이 살아있으면 앱이 인증서를 거부해 Burp에 요청이 안 보입니다.
 
 ## 3. Frida 진단
 
@@ -72,10 +73,11 @@ objection -g com.google.ios.youtube explore --startup-command "ios sslpinning di
 
 ```bash
 cd ~/workspace/frida-ios-android/ios/basics
-"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" iOS_JSInjector_spawn.py --script diagnose_all.js --bundle com.google.ios.youtube --host 192.168.2.3:27042
+BUNDLE="com.example.app"
+"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" iOS_JSInjector_spawn.py --script diagnose_all.js --bundle "$BUNDLE" --host 192.168.2.3:27042
 ```
 
-순서는 spawn → attach → load → resume입니다. `resume`을 빼면 앱이 정지 상태로 켜지지 않습니다. CLI로 하면 `frida -H 192.168.2.3:27042 -f com.google.ios.youtube -l diagnose_all.js --no-pause`입니다. `--no-pause`를 안 붙이면 시작 직후 멈춥니다.
+`BUNDLE` 값은 위 목록에서 확인한 실제 번들 ID로 바꿉니다. 순서는 spawn → attach → load → resume입니다. `resume`을 빼면 앱이 정지 상태로 켜지지 않습니다. CLI로 하면 `frida -H 192.168.2.3:27042 -f "$BUNDLE" -l diagnose_all.js --no-pause`입니다. `--no-pause`를 안 붙이면 시작 직후 멈춥니다.
 
 어태치: 이미 실행 중인 앱에 붙습니다. PID는 앱 재실행마다 바뀌므로 매번 다시 확인합니다.
 
@@ -115,6 +117,6 @@ protobuf 응답이 깨져 보이는 건 TLS 복호화 실패가 아니라 바이
 protoc --decode_raw < payload.bin
 ```
 
-`1: "ko"`, `2: "KR"`, `12: "Apple"`, `13: "iPhone8,4"`처럼 필드 번호와 값이 나옵니다. YouTube가 보내는 건 언어·국가·기기 모델·iOS 버전·UUID·시간대 같은 기기 메타데이터입니다.
+`1: "ko"`, `2: "KR"`, `12: "Apple"`, `13: "iPhone8,4"`처럼 필드 번호와 값이 나옵니다. 이런 값들은 언어·국가·기기 모델·OS 버전·UUID·시간대 같은 기기 메타데이터입니다.
 
 본인 기기·계정에서 분석 목적으로만 사용합니다.

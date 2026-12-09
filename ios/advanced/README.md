@@ -2,7 +2,7 @@
 
 연결·관찰 셋팅은 [basics/README.md](../basics/README.md). 여기서는 정적 분석으로 찾은 함수를 Frida로 후킹해 인증을 우회합니다.
 
-대상: DVIA-v2 → Runtime Manipulation → Login Method 1, Login Method 2
+대상: 임의의 iOS 앱. 로그인 검증 함수를 정적 분석으로 찾고 런타임에 리턴값을 바꿉니다.
 핵심: Ghidra로 검증 함수를 찾고, Frida `Interceptor`의 `onLeave`에서 리턴값 `0`을 `1`로 바꿔 인증 성공으로 만듭니다. Method 1은 Objective-C 메서드, Method 2는 Swift 익스포트 심볼을 훅합니다.
 
 강의는 Hopper였지만 Ghidra, IDA도 같은 원리입니다. UI 문자열은 조건 분기의 결과물이고, 분기 직전 검증 함수의 리턴값을 바꾸면 인증 상태가 뒤집힙니다.
@@ -52,20 +52,20 @@ Interceptor.attach(addr, {
 초기 진입부터 훅을 붙이려면 앱을 종료한 뒤 spawn으로 시작합니다. 번들 ID는 먼저 확인합니다.
 
 ```zsh
-frida-ps -H 192.168.2.3 -ai | grep -i dvia
+frida-ps -H 192.168.2.3 -ai
 ```
 
 ```bash
 cd ~/workspace/frida-ios-android/ios/advanced
-BUNDLE="com.highaltitudehacks.DVIAswiftv2"
+BUNDLE="com.example.app"
 "$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" ../basics/iOS_JSInjector_spawn.py --script login_bypass.js --bundle "$BUNDLE" --host 192.168.2.3:27042
 ```
 
-`BUNDLE` 값은 위 명령으로 확인한 실제 번들 ID로 바꿉니다. 아이디·비밀번호를 아무거나 넣고 Login Method 1을 누르면 원래 `0x0`이 `0x1`로 바뀌며 성공 팝업이 뜹니다. 이미 켜진 앱에 붙이려면 basics의 attach 러너를 쓰면 됩니다. spawn은 앱을 재시작하므로 로그인 세션 같은 상태는 날아갑니다.
+`BUNDLE` 값은 위 목록에서 확인한 실제 번들 ID로 바꿉니다. 아이디·비밀번호를 아무거나 넣고 로그인 버튼을 누르면 원래 `0x0`이 `0x1`로 바뀌며 성공 팝업이 뜹니다. 이미 켜진 앱에 붙이려면 basics의 attach 러너를 쓰면 됩니다. spawn은 앱을 재시작하므로 로그인 세션 같은 상태는 날아갑니다.
 
 ## Method 2: 심볼 탐색 (Ghidra + Frida)
 
-Ghidra도 Method 1과 같은 순서입니다. Defined Strings에서 실패 문자열을 찾고 XREF로 Login Method 2 핸들러까지 간 뒤, Decompile 창에서 Swift equality 연산이 `libswiftCore`로 들어가는 지점을 확인합니다.
+Ghidra도 Method 1과 같은 순서입니다. Defined Strings에서 실패 문자열을 찾고 XREF로 로그인 버튼 핸들러까지 간 뒤, Decompile 창에서 Swift equality 연산이 `libswiftCore`로 들어가는 지점을 확인합니다.
 
 Swift 심볼은 이름 맹글링 때문에 `_T0s2eeoiSbxSg_ABts9EquatableRzlF`처럼 읽기 어렵습니다. 전체 이름을 외우려 하지 말고, Frida로 익스포트를 덤프한 뒤 고유 조각 `EquatableRzlF`로 검색해 모듈과 심볼명을 확정합니다.
 
@@ -110,7 +110,7 @@ Interceptor.attach(hookPtr, {
 
 ```bash
 cd ~/workspace/frida-ios-android/ios/advanced
-BUNDLE="com.highaltitudehacks.DVIAswiftv2"
+BUNDLE="com.example.app"
 "$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" ../basics/iOS_JSInjector_spawn.py --script swift_login_bypass.js --bundle "$BUNDLE" --host 192.168.2.3:27042
 ```
 
