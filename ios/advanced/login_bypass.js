@@ -10,8 +10,8 @@ Interceptor.attach(addr, {
     console.log("[+] isLoginValidated called");
   },
   onLeave: function (retval) {
-    console.log("[-] original: " + retval);
+    console.log("[-] original: " + retval.toInt32());
     retval.replace(0x1);
-    console.log("[+] patched: " + retval);
+    console.log("[+] patched: " + retval.toInt32());
   }
 });

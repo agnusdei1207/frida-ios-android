@@ -38,9 +38,9 @@ Interceptor.attach(addr, {
     console.log("[+] isLoginValidated called");
   },
   onLeave: function (retval) {
-    console.log("[-] original: " + retval);
+    console.log("[-] original: " + retval.toInt32());
     retval.replace(0x1);
-    console.log("[+] patched: " + retval);
+    console.log("[+] patched: " + retval.toInt32());
   }
 });
 ```
@@ -57,10 +57,11 @@ frida-ps -H 192.168.2.3 -ai | grep -i dvia
 
 ```bash
 cd ~/workspace/frida-ios-android/ios/advanced
-"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" ../basics/iOS_JSInjector_spawn.py --script login_bypass.js --bundle <DVIA 번들 ID> --host 192.168.2.3:27042
+BUNDLE="com.highaltitudehacks.DVIAswiftv2"
+"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" ../basics/iOS_JSInjector_spawn.py --script login_bypass.js --bundle "$BUNDLE" --host 192.168.2.3:27042
 ```
 
-아이디·비밀번호를 아무거나 넣고 Login Method 1을 누르면 원래 `0x0`이 `0x1`로 바뀌며 성공 팝업이 뜹니다. 이미 켜진 앱에 붙이려면 basics의 attach 러너를 쓰면 됩니다. spawn은 앱을 재시작하므로 로그인 세션 같은 상태는 날아갑니다.
+`BUNDLE` 값은 위 명령으로 확인한 실제 번들 ID로 바꿉니다. 아이디·비밀번호를 아무거나 넣고 Login Method 1을 누르면 원래 `0x0`이 `0x1`로 바뀌며 성공 팝업이 뜹니다. 이미 켜진 앱에 붙이려면 basics의 attach 러너를 쓰면 됩니다. spawn은 앱을 재시작하므로 로그인 세션 같은 상태는 날아갑니다.
 
 ## 정리
 
