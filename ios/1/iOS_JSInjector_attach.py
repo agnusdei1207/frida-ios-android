@@ -18,13 +18,22 @@ def on_message(message, data):
     print(message["payload"] if message["type"] == "send" else message["stack"])
 
 
+def get_remote_device(host):
+    manager = frida.get_device_manager()
+    for device in manager.enumerate_devices():
+        if device.type == "remote" and device.id.endswith("@" + host):
+            return device
+    return manager.add_remote_device(host)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--script", required=True)
     parser.add_argument("--pid", required=True, type=int)
+    parser.add_argument("--host", default="192.168.2.3:27042", help="frida-server 주소")
     args = parser.parse_args()
 
-    session = frida.get_usb_device().attach(args.pid)
+    session = get_remote_device(args.host).attach(args.pid)
     script = session.create_script(get_script(args.script))
     script.on("message", on_message)
     script.load()
