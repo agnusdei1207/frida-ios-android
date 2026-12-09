@@ -2,7 +2,7 @@
 
 Frida로 요청이 만들어지는 곳을 보고, Burp에서 요청·응답을 읽고 수정합니다. 맥이 Wi-Fi를 만들고 아이폰을 그 Wi-Fi에 붙인 구조입니다.
 
-현재 상태: 셋팅, CA 신뢰, pinning 우회, Frida attach, Burp 복호화까지 확인됨. `youtubei.googleapis.com` 응답이 protobuf로 보입니다.
+현재 상태: 셋팅, CA 신뢰, pinning 우회, Frida attach/spawn, Burp 복호화까지 확인됨. `youtubei.googleapis.com` 응답이 protobuf로 보입니다.
 
 ## 1. 셋팅
 
@@ -66,7 +66,18 @@ objection -g com.google.ios.youtube explore --startup-command "ios sslpinning di
 
 ## 3. Frida 진단
 
-[iOS_JSInjector_attach.py](iOS_JSInjector_attach.py)가 objc/swift 브리지를 스크립트 앞에 붙여 `create_script`하고, 로드 뒤 `sys.stdin.read()`로 대기합니다. `--host`로 frida-server 주소를 받고 `add_remote_device()`로 네트워크 기기에 붙습니다.
+두 러너 모두 objc/swift 브리지를 스크립트 앞에 붙여 `create_script`하고, 로드 뒤 `sys.stdin.read()`로 대기합니다. `--host`로 frida-server 주소를 받고 `add_remote_device()`로 네트워크 기기에 붙습니다.
+
+스폰: Frida가 앱을 직접 재실행합니다. 시작 코드, 초기화, 첫 네트워크 요청부터 훅이 붙습니다. 대신 로그인 세션 같은 상태는 초기화됩니다.
+
+```bash
+cd ~/workspace/frida-ios-android/ios
+"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" iOS_JSInjector_spawn.py --script diagnose_all.js --bundle com.google.ios.youtube --host 192.168.2.3:27042
+```
+
+순서는 spawn → attach → load → resume입니다. `resume`을 빼면 앱이 정지 상태로 켜지지 않습니다. CLI로 하면 `frida -H 192.168.2.3:27042 -f com.google.ios.youtube -l diagnose_all.js --no-pause`입니다. `--no-pause`를 안 붙이면 시작 직후 멈춥니다.
+
+어태치: 이미 실행 중인 앱에 붙습니다. PID는 앱 재실행마다 바뀌므로 매번 다시 확인합니다.
 
 ```bash
 cd ~/workspace/frida-ios-android/ios
