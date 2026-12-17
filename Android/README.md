@@ -2,6 +2,8 @@
 
 안드로이드 앱을 Frida로 attach해서 외부 JavaScript를 주입하는 문서입니다. DIVA(Damn Insecure and Vulnerable App)를 예시로 씁니다. iOS basics와 같은 구조입니다.
 
+탈옥 후 frida-server를 올리고 확인하는 절차는 [basics](basics/README.md)에 정리했습니다.
+
 ## 준비물
 
 - USB 디버깅을 켜고 USB로 연결한 안드로이드 기기
