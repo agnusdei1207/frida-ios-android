@@ -24,7 +24,7 @@
 
 1. 단말기에서 DIVA 앱을 실행합니다.
 2. USB 연결 상태에서 프로세스 목록을 조회해 DIVA 패키지의 PID를 확인합니다. 예: frida-ps -U 출력에서 PID 13600.
-3. JSInjector_attach.py를 실행하면서 스크립트 파일(attach.js)과 대상 PID를 인자로 전달합니다.
+3. 스크립트와 PID를 넘겨 실행합니다. 예: `python JSInjector_attach.py --script attach.js --pid 13600`.
 4. 터미널에 Attach Complete가 출력되면 코드 주입 성공입니다.
 
 ## 확인과 문제 해결

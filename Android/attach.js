@@ -1,0 +1,1 @@
+send("attached pid=" + Process.id);
