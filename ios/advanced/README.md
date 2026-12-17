@@ -57,9 +57,9 @@ frida-ps -H 192.168.2.3 -ai
 ```
 
 ```bash
-cd ~/workspace/frida-ios-android/ios/advanced
+cd ~/workspace/frida-ios-android
 BUNDLE="com.example.app"
-"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" ../basics/iOS_JSInjector_spawn.py --script login_bypass.js --bundle "$BUNDLE" --host 192.168.2.3:27042
+fridapy ios/basics/iOS_JSInjector_spawn.py --script ios/advanced/login_bypass.js --bundle "$BUNDLE" --host 192.168.2.3:27042
 ```
 
 `BUNDLE` 값은 앞서 목록에서 확인한 실제 번들 ID로 바꿉니다. 아이디와 비밀번호를 아무거나 넣고 로그인 버튼을 누르면 원래의 `0x0`이 `0x1`로 바뀌면서 성공 팝업이 뜹니다. 이미 켜진 앱에 붙이려면 basics의 attach 러너를 쓰면 됩니다. spawn은 앱을 재시작하므로 로그인 세션 같은 상태는 사라집니다.
@@ -73,8 +73,8 @@ Swift 심볼은 이름 맹글링 때문에 `_T0s2eeoiSbxSg_ABts9EquatableRzlF`�
 [enumerate_exports.js](enumerate_exports.js):
 
 ```bash
-cd ~/workspace/frida-ios-android/ios/advanced
-"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" ../basics/iOS_JSInjector_attach.py --script enumerate_exports.js --pid "689" --host 192.168.2.3:27042
+cd ~/workspace/frida-ios-android
+fridapy ios/basics/iOS_JSInjector_attach.py --script ios/advanced/enumerate_exports.js --pid "689" --host 192.168.2.3:27042
 ```
 
 `Process.enumerateModules`로 로드된 모듈을 순회하고, 각 `mod.name`에 대해 `Module.enumerateExportsSync`를 호출해 function 타입 심볼과 주소를 `send()`합니다. 로그에서 `EquatableRzlF`를 검색하면 소속 모듈인 `libswiftCore.dylib`와 전체 심볼명이 나옵니다. 출력이 많으면 터미널에서 `grep EquatableRzlF`로 걸러냅니다.
@@ -110,9 +110,9 @@ Interceptor.attach(hookPtr, {
 실행은 Method 1과 같은 spawn 러너를 쓰고 `--script`만 바꿉니다.
 
 ```bash
-cd ~/workspace/frida-ios-android/ios/advanced
+cd ~/workspace/frida-ios-android
 BUNDLE="com.example.app"
-"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" ../basics/iOS_JSInjector_spawn.py --script swift_login_bypass.js --bundle "$BUNDLE" --host 192.168.2.3:27042
+fridapy ios/basics/iOS_JSInjector_spawn.py --script ios/advanced/swift_login_bypass.js --bundle "$BUNDLE" --host 192.168.2.3:27042
 ```
 
 ## 정리

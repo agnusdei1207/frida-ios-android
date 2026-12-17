@@ -2,12 +2,14 @@
 
 Burp → Brida → Frida 연결을 다음에 바로 재현할 수 있도록 정리한 메모입니다. 2026-12-09 기준으로 Pyro 서버가 정상적으로 실행되는 것까지 확인했습니다.
 
+이 문서는 Burp Brida 플러그인 설정용입니다. 저장소의 `fridapy` alias가 가리키는 pipx venv에 Pyro4를 넣어 쓰는 예시입니다.
+
 ## 1. 성공 기준
 
 Brida 콘솔에 아래 두 줄이 보이면 정상입니다.
 
 ```
-Start Pyro server command: "/Users/pf/Library/Application Support/pipx/venvs/frida-tools/bin/python" -i ".../bridaServicePyro.py" localhost 9999
+Start Pyro server command: "$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" -i ".../bridaServicePyro.py" localhost 9999
 Pyro server started correctly
 ```
 
@@ -23,10 +25,10 @@ Brida 화면에는 `Server status: RUNNING`(초록색)이 표시됩니다.
 ## 2. Brida Configurations 탭 설정값
 
 - Use virtual env: 체크 해제
-- Python binary path: `/Users/pf/Library/Application Support/pipx/venvs/frida-tools/bin/python`
+- Python binary path: `$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python`
 - Pyro host: `localhost`
 - Pyro port: `9999`
-- Frida JS files folder: `/Users/pf/workspace/frida-ios-android/ios/brida` (폴더이지 파일이 아님)
+- Frida JS files folder: `$HOME/workspace/frida-ios-android/ios/brida` (폴더이지 파일이 아님)
 - Application ID: `org.test.application`
 - 모드: Frida Remote (선택됨)
 
@@ -36,7 +38,7 @@ JS 폴더에 `brida.js`, `bridaFunctions.js`, `iosDefaultHooks.js`가 없으면 
 
 Use virtual env를 체크할 때의 대안:
 
-- `Virtual env folder`: `/Users/pf/Library/Application Support/pipx/venvs/frida-tools/`
+- `Virtual env folder`: `$HOME/Library/Application Support/pipx/venvs/frida-tools/`
 - Brida가 뒤에 `bin/python`을 자동으로 붙입니다. (jar 역컴파일로 확인)
 
 ## 3. 환경 구조
@@ -49,6 +51,8 @@ brew python3 = /opt/homebrew/bin/python3  (Python 3.15.2, 엔진/공용 창고)
         └─ Pyro4         4.82   (pipx inject로 추가됨)
 ```
 
+위 버전 숫자는 당시 환경의 예시입니다. 실제 버전은 `frida --version`으로 확인합니다.
+
 - 두 파이썬의 실행 바이너리는 같습니다(`python3.15` 심링크).
 - 다른 것은 `site-packages`뿐입니다.
   - brew: `/opt/homebrew/lib/python3.15/site-packages` → frida 없음
@@ -58,7 +62,7 @@ brew python3 = /opt/homebrew/bin/python3  (Python 3.15.2, 엔진/공용 창고)
 확인:
 
 ```
-"/Users/pf/Library/Application Support/pipx/venvs/frida-tools/bin/python" -c "import frida, Pyro4; print(frida.__version__, Pyro4.__version__)"
+"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" -c "import frida, Pyro4; print(frida.__version__, Pyro4.__version__)"
 # → 17.31.0 4.82
 
 /opt/homebrew/bin/python3 -c "import frida"   # ModuleNotFoundError (정상)
@@ -80,9 +84,9 @@ CWD는 Current Working Directory, 즉 현재 작업 디렉터리입니다. 상�
 
 ```bash
 cd ~
-/opt/homebrew/bin/pipx list
-/opt/homebrew/bin/pipx inject frida-tools Pyro4          # 이미 설치됨
-/opt/homebrew/bin/pipx upgrade --include-injected frida-tools  # Pyro4 유지하면서 업그레이드
+pipx list
+pipx inject frida-tools Pyro4          # 이미 설치됨
+pipx upgrade --include-injected frida-tools  # Pyro4 유지하면서 업그레이드
 ```
 
 `--include-injected` 없이 upgrade하면 주입한 Pyro4가 빠질 수 있습니다. `~/.local/bin/frida*`는 venv 실행 파일로 가는 심링크라서, 그냥 `frida-ps`를 쳐도 pipx venv가 실행됩니다.

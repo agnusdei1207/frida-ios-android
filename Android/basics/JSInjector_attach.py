@@ -15,10 +15,16 @@ def main():
     # JS file to inject and the id of the running target process.
     parser.add_argument("--script", required=True)
     parser.add_argument("--pid", required=True, type=int)
+    # Optional USB device id or name when multiple USB devices are connected.
+    parser.add_argument("--device")
     args = parser.parse_args()
 
     # Attach to the running process over USB.
-    session = frida.get_usb_device().attach(args.pid)
+    if args.device:
+        device = frida.get_device(args.device, timeout=5)
+    else:
+        device = frida.get_usb_device()
+    session = device.attach(args.pid)
     # Read the JS file and load it into the target process.
     script = session.create_script(Path(args.script).read_text(encoding="utf-8"))
     script.on("message", on_message)

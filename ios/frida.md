@@ -1,0 +1,48 @@
+# iOS Frida 명령
+
+복붙해서 쓰는 명령입니다. 바뀔 수 있는 값은 변수로 뺐고, 버전은 숫자를 쓰지 않고 `frida --version`에서 가져옵니다. `fridapy` alias와 실행 환경은 루트 [README](../README.md)의 실행 환경 항목입니다.
+
+## 변수
+
+```
+HOST=192.168.2.3
+BUNDLE=com.example.app
+PID=689
+SCRIPT=diagnose_all.js
+```
+
+`BUNDLE`과 `PID`는 `frida-ps -H "$HOST:27042" -ai`로 확인합니다.
+
+## frida 최신으로
+
+```
+pipx runpip frida-tools install --upgrade frida
+frida --version
+```
+
+`pipx upgrade frida-tools`는 frida-tools가 이미 최신이면 frida를 건드리지 않습니다. venv 안의 frida를 올리려면 `runpip`을 씁니다.
+
+## 기기 서버 재시작
+
+기기는 Sileo에서 `frida --version`이 나온 버전과 같은 Frida 패키지를 설치합니다. 패키지를 올린 뒤 SSH로 서버를 다시 띄웁니다.
+
+```
+ssh root@$HOST 'killall frida-server; /var/jb/usr/sbin/frida-server -l 0.0.0.0:27042 &'
+ssh root@$HOST 'ps aux | grep frida-server'
+nc -z -G 2 "$HOST" 27042
+```
+
+## attach
+
+```
+cd ~/workspace/frida-ios-android/ios/basics
+fridapy iOS_JSInjector_attach.py --script "$SCRIPT" --pid "$PID" --host "$HOST:27042"
+```
+
+spawn은 bundle id로 실행합니다.
+
+```
+fridapy iOS_JSInjector_spawn.py --script "$SCRIPT" --bundle "$BUNDLE" --host "$HOST:27042"
+```
+
+`ModuleNotFoundError: No module named 'frida'`는 시스템 `python3`로 실행했을 때 납니다. `nc`가 안 열리면 서버가 죽었거나 주소가 틀린 것입니다.

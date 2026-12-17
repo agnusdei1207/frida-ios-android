@@ -4,12 +4,14 @@
 
 탈옥 후 frida-server를 올리고 확인하는 절차는 [basics](basics/README.md)에 정리했습니다. S8 루팅 절차는 [rooting](rooting/s8.md)에 있습니다.
 
+실행 환경은 루트 [README](../README.md)의 실행 환경 항목입니다. basics 폴더에서 `fridapy-android`로 스크립트를 실행합니다. Android는 frida 17.5.2로 고정합니다. 17.6.0 이상은 삼성 Android 9에서 frida-server가 세그폴트로 죽는 회귀가 있습니다(`frida/frida#3715`). 버전 고정과 기기 서버 명령은 [frida](frida.md)에 복붙용으로 정리했습니다.
+
 ## 준비물
 
 - USB 디버깅을 켜고 USB로 연결한 안드로이드 기기
-- 호스트의 frida-tools (frida-ps, frida 명령)
-- 기기에서 동작하는 frida 서버 환경. frida-ps -U에 DIVA 프로세스가 보이면 연결 경로가 정상이라는 뜻입니다.
-- JSInjector_attach.py, attach.js
+- pipx로 설치한 `frida-ps`와 Android 전용 venv `Android/.venv`(frida 17.5.2), `fridapy-android` alias
+- 기기에서 동작하는 frida-server 환경. `frida-ps -Uai`에 DIVA 프로세스가 보이면 연결 경로가 정상이라는 뜻입니다.
+- `Android/basics` 폴더의 `JSInjector_attach.py`, `attach.js`
 
 ## 동작 원리
 
@@ -25,14 +27,21 @@
 ## 실행 흐름
 
 1. 단말기에서 DIVA 앱을 실행합니다.
-2. USB 연결 상태에서 프로세스 목록을 조회해 DIVA 패키지의 PID를 확인합니다. 예: frida-ps -U 출력에서 PID 13600.
-3. 스크립트와 PID를 넘겨 실행합니다. 예: `python JSInjector_attach.py --script attach.js --pid 13600`.
-4. 터미널에 Attach Complete가 출력되면 코드 주입 성공입니다.
+2. `frida-ps -Uai`로 DIVA 패키지의 PID를 확인합니다. 예: `jakhar.aseem.diva`의 PID. 앱을 다시 실행하면 PID가 바뀝니다.
+3. 스크립트 폴더로 이동합니다. 예: `cd ~/workspace/frida-ios-android/Android/basics`
+4. `fridapy-android`로 스크립트와 PID를 넘겨 실행합니다. 예: `fridapy-android JSInjector_attach.py --script attach.js --pid 18554`
+5. 터미널에 `Attach Complete`가 출력되면 코드 주입 성공입니다. 붙어 있는 동안에는 Ctrl-D로 종료합니다.
+
+`--script` 경로는 현재 작업 폴더인 basics 기준으로 읽습니다.
 
 ## 확인과 문제 해결
 
-- Attach Complete가 출력되면 Python에서 Frida 세션까지, 스크립트 로드까지, 대상 프로세스 실행까지 경로가 유효하다는 뜻입니다.
-- 출력이 안 나오면 순서대로 확인합니다. DIVA가 실행 중인지, PID가 맞는지(앱을 다시 실행하면 PID가 바뀝니다), 기기와 USB가 인식되는지, frida 서버 쪽 버전과 바이너리가 맞는지, attach.js 로드 경로에 오류가 없는지 봅니다.
+- `ModuleNotFoundError: No module named 'frida'`가 나오면 시스템 `python3`로 실행한 것입니다. `fridapy-android`로 다시 실행합니다.
+- `need Gadget to attach on jailed Android`가 나오면 기기에서 frida-server가 떠 있지 않은 것입니다. `frida-ps -Uai`로 앱 목록이 보여도 attach에는 서버가 필요합니다. [basics](basics/README.md)의 서버 실행 단계를 다시 확인합니다.
+- 기기에서 `ps`만 치면 toybox가 일부 프로세스만 보여줍니다. 서버 확인은 `ps -A`로 합니다. 예: `adb shell 'su -c "ps -A -o pid,comm | grep frida"'`
+- `unable to detect RSD port`가 나오면 USB에 아이폰이 같이 연결돼 Python 러너가 아이폰을 먼저 잡은 것입니다. 아이폰을 분리하거나 `--device`로 Android 시리얼을 넘깁니다. 예: `fridapy-android JSInjector_attach.py --script attach.js --pid 18554 --device ce10171a79d3101204`
+- 출력이 안 나오면 순서대로 확인합니다. DIVA가 실행 중인지, PID가 맞는지(앱을 다시 실행하면 PID가 바뀝니다), 기기와 USB가 인식되는지, frida 서버 바이너리와 클라이언트가 둘 다 17.5.2인지, attach.js 로드 경로에 오류가 없는지 봅니다.
+- `frida-ps -Uai`가 프로세스를 못 보여주면 Python 러너 이전에 연결 문제입니다. 기기 승인과 `adb devices`, 기기에서 떠 있는 frida-server를 확인합니다.
 
 ## 분석 포인트
 

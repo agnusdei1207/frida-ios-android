@@ -67,25 +67,25 @@ objection -g "$BUNDLE" explore --startup-command "ios sslpinning disable"
 
 ## 3. Frida 진단
 
-두 러너 모두 스크립트 앞에 objc/swift 브리지를 붙여 `create_script`하고, 로드 후 `sys.stdin.read()`로 대기합니다. `--host`로 frida-server 주소를 받아 `add_remote_device()`로 네트워크 기기에 붙습니다.
+두 러너 모두 스크립트 앞에 objc/swift 브리지를 붙여 `create_script`하고, 로드 후 `sys.stdin.read()`로 대기합니다. `--host`로 frida-server 주소를 받아 `add_remote_device()`로 네트워크 기기에 붙습니다. 아래 명령은 저장소 루트에서 실행합니다.
 
 스폰: Frida가 앱을 직접 다시 실행합니다. 시작 코드와 초기화, 첫 네트워크 요청 때부터 훅이 붙습니다. 대신 로그인 세션 같은 상태는 초기화됩니다.
 
 ```
-cd ~/workspace/frida-ios-android/ios/basics
+cd ~/workspace/frida-ios-android
 BUNDLE="com.example.app"
-"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" iOS_JSInjector_spawn.py --script diagnose_all.js --bundle "$BUNDLE" --host 192.168.2.3:27042
+fridapy ios/basics/iOS_JSInjector_spawn.py --script ios/basics/diagnose_all.js --bundle "$BUNDLE" --host 192.168.2.3:27042
 ```
 
-`BUNDLE` 값은 앞서 목록에서 확인한 실제 번들 ID로 바꿉니다. 순서는 spawn → attach → load → resume입니다. `resume`을 빼면 앱이 정지된 상태로 남습니다. CLI로 하려면 `frida -H 192.168.2.3:27042 -f "$BUNDLE" -l diagnose_all.js --no-pause`를 씁니다. `--no-pause`를 붙이지 않으면 시작 직후 멈춥니다.
+`BUNDLE` 값은 앞서 목록에서 확인한 실제 번들 ID로 바꿉니다. 순서는 spawn → attach → load → resume입니다. `resume`을 빼면 앱이 정지된 상태로 남습니다. CLI로 하려면 `frida -H 192.168.2.3:27042 -f "$BUNDLE" -l ios/basics/diagnose_all.js --no-pause`를 씁니다. `--no-pause`를 붙이지 않으면 시작 직후 멈춥니다.
 
 어태치: 이미 실행 중인 앱에 붙습니다. PID는 앱을 다시 실행할 때마다 바뀌므로 매번 확인합니다.
 
 ```
-cd ~/workspace/frida-ios-android/ios/basics
+cd ~/workspace/frida-ios-android
 HOST=192.168.2.3
 PID="689"
-"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" iOS_JSInjector_attach.py --script diagnose_all.js --pid "$PID" --host "$HOST:27042"
+fridapy ios/basics/iOS_JSInjector_attach.py --script ios/basics/diagnose_all.js --pid "$PID" --host "$HOST:27042"
 ```
 
 종료는 Ctrl-D, 강제 종료는 Ctrl-C입니다.
