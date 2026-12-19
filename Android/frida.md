@@ -13,23 +13,25 @@ SERVER="frida-server-$VERSION-android-arm64"
 
 `PID`는 `frida-ps -Uai` 또는 `adb shell 'su -c "pidof jakhar.aseem.diva"'`로 확인합니다. 앱을 다시 실행하면 PID가 바뀝니다.
 
-## Android 전용 venv
+## 전역 설치 (17.5.2)
 
-Android 클라이언트는 17.5.2로 고정하고 저장소 안 `Android/.venv`에 둡니다. `fridapy-android` alias가 이 venv의 Python을 가리킵니다. `Android/.venv`는 `.gitignore`에 들어 있어 커밋되지 않습니다.
-
-```
-python3 -m venv ~/workspace/frida-ios-android/Android/.venv
-```
+Android 클라이언트는 17.5.2로 고정하고, 프로젝트 venv 대신 사용자 전역 site-packages에 설치합니다. frida-tools 14.5.x는 Frida 17.5.x를 지원합니다.
 
 ```
-~/workspace/frida-ios-android/Android/.venv/bin/pip install frida==17.5.2
+python3 -m pip install --user 'frida==17.5.2' 'frida-tools==14.5.2'
 ```
 
 ```
-~/workspace/frida-ios-android/Android/.venv/bin/python -c "import frida; print(frida.__version__)"
+/Users/pf/Library/Python/3.9/bin/python -c "import frida; print(frida.__version__)"
 ```
 
-전역 pipx의 `frida` CLI는 iOS용으로 유지합니다. Android 클라이언트와 서버는 17.5.2에서 올리지 않습니다.
+이 경로에 `frida`, `frida-ps`가 생기므로 `.zshrc`에서 PATH 앞에 둡니다.
+
+```
+export PATH="/Users/pf/Library/Python/3.9/bin:$PATH"
+```
+
+새 셸에서 `frida --version`이 17.5.2인지 확인합니다. pipx의 frida 17.32.1은 iOS용이며, 이 PATH가 우선하면 CLI가 17.5.2로 바뀝니다. iOS CLI를 명시적으로 쓸 때는 pipx 경로를 직접 지정합니다.
 
 ## 기기 서버 같은 버전으로
 
@@ -47,15 +49,15 @@ adb shell "su -c 'ps -A -o pid,comm | grep frida'"
 
 ```
 cd ~/workspace/frida-ios-android/Android/basics
-fridapy-android JSInjector_attach.py --script "$SCRIPT" --pid "$PID"
+python3 JSInjector_attach.py --script "$SCRIPT" --pid "$PID"
 ```
 
 `Attach Complete`가 나오면 성공입니다. 종료는 Ctrl-D입니다.
 
-`ModuleNotFoundError: No module named 'frida'`는 시스템 `python3`로 실행했을 때 납니다. `need Gadget to attach on jailed Android`는 기기에서 서버가 안 떠 있을 때 납니다.
+전역 설치가 빠지면 `ModuleNotFoundError: No module named 'frida'`가 납니다. `need Gadget to attach on jailed Android`는 기기에서 서버가 안 떠 있을 때 납니다.
 
 아이폰이 USB에 같이 연결돼 있으면 Python 러너의 기본 USB 선택이 아이폰을 잡고 `unable to detect RSD port`가 납니다. 아이폰을 분리하거나 `adb devices` 시리얼을 `--device`로 넘깁니다.
 
 ```
-fridapy-android JSInjector_attach.py --script "$SCRIPT" --pid "$PID" --device ce10171a79d3101204
+python3 JSInjector_attach.py --script "$SCRIPT" --pid "$PID" --device ce10171a79d3101204
 ```

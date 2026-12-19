@@ -10,38 +10,36 @@
 
 ## 실행 환경
 
-Frida CLI와 iOS용 Python 바인딩은 pipx로 설치한 `frida-tools` venv에 들어 있습니다. `frida-ps`, `frida` 같은 CLI는 `~/.local/bin`에 노출돼 있어서 그대로 씁니다. `fridapy` alias는 이 pipx venv의 Python을 가리키고 iOS 러너에서 씁니다.
+iOS용 Frida CLI와 Python 바인딩은 pipx의 frida-tools venv에 있고 `fridapy` alias는 그 Python을 가리킵니다. Android는 frida 17.5.2로 고정하며 프로젝트 venv 대신 사용자 전역 site-packages에 설치했습니다. PATH에서 `/Users/pf/Library/Python/3.9/bin`이 먼저라서 `frida`/`frida-ps` CLI도 17.5.2를 씁니다. iOS CLI를 명시적으로 쓸 때는 `~/.local/bin/frida-ps`처럼 pipx 경로를 직접 지정합니다.
 
-Android는 frida 17.5.2로 고정합니다. frida 17.6.0부터 삼성 Android 9에서 frida-server가 세그폴트로 죽는 회귀가 있어서(`frida/frida#3715`) 17.5.2가 마지막 정상 버전입니다. 클라이언트와 기기 서버를 둘 다 17.5.2로 맞추기 위해 Android 전용 venv를 저장소 안 `Android/.venv`에 두고 `fridapy-android` alias로 실행합니다. `Android/.venv`는 `.gitignore`에 들어 있어 커밋되지 않습니다.
+Android는 frida 17.5.2로 고정합니다. frida 17.6.0부터 삼성 Android 9에서 frida-server가 세그폴트로 죽는 회귀가 있어서(`frida/frida#3715`) 17.5.2가 마지막 정상 버전입니다. 클라이언트와 기기 서버를 둘 다 17.5.2로 맞추기 위해 `pip install --user 'frida==17.5.2' 'frida-tools==14.5.2'`로 전역 설치하고, `fridapy-android` alias는 제거했습니다. `Android/.venv`는 삭제했습니다.
 
-`~/.zshrc`에 등록된 alias는 다음 두 줄입니다.
-
-```
-alias fridapy='"$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python"'
-alias fridapy-android='"$HOME/workspace/frida-ios-android/Android/.venv/bin/python"'
-```
-
-Android venv를 새로 만들 때는 아래 명령을 씁니다.
+`~/.zshrc`에 등록한 Android 경로는 한 줄입니다.
 
 ```
-python3 -m venv ~/workspace/frida-ios-android/Android/.venv
-~/workspace/frida-ios-android/Android/.venv/bin/pip install frida==17.5.2
+export PATH="/Users/pf/Library/Python/3.9/bin:$PATH"
 ```
 
-시스템 `python3`로 러너를 실행하면 `ModuleNotFoundError: No module named 'frida'`가 납니다. Python 러너는 각 플랫폼에 맞는 alias로 실행합니다.
+전역 설치 명령은 다음과 같습니다.
+
+```
+python3 -m pip install --user 'frida==17.5.2' 'frida-tools==14.5.2'
+```
+
+시스템 `python3`로 러너를 실행하면 `ModuleNotFoundError: No module named 'frida'`가 납니다. 전역 설치가 빠졌으면 위 명령을 다시 실행하고 새 셸에서 확인합니다.
 
 Android 실행 예는 다음과 같습니다.
 
 ```
 cd ~/workspace/frida-ios-android/Android/basics
-fridapy-android JSInjector_attach.py --script attach.js --pid 18554
+python3 JSInjector_attach.py --script attach.js --pid 18554
 ```
 
-버전 확인은 아래 두 명령으로 합니다. Android는 `fridapy-android`가 17.5.2를 가리키고, iOS는 전역 pipx가 현재 버전을 가리킵니다. 기기의 frida-server도 각 플랫폼 클라이언트와 같은 버전으로 맞춥니다.
+버전 확인은 아래 두 명령으로 합니다. Android는 `frida --version`과 `python3 -c "import frida; print(frida.__version__)"`가 17.5.2인지 봅니다. iOS는 pipx 경로를 직접 지정합니다. 기기의 frida-server도 각 플랫폼 클라이언트와 같은 버전으로 맞춥니다.
 
 ```
 frida --version
-fridapy-android -c "import frida; print(frida.__version__)"
+python3 -c "import frida; print(frida.__version__)"
 ```
 
 Android 서버 버전을 맞추는 명령은 `Android/frida.md`, iOS는 `ios/frida.md`에 있습니다. Android 쪽은 17.5.2에서 올리지 않습니다.
