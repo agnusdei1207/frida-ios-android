@@ -3,7 +3,7 @@
 기기별 루팅/커스텀 리커버리 진행 기록. 현재 진행 중인 문서와 이전 기기 기록을 구분해 둔다.
 
 - [S7 (SM-G930S)](s7/s7-g930s.md) — 현재 진행 중. Exynos herolte/herolteskt, Android 8.0.0, Knox 3.1/TIMA 3.3.0. 도구/연결/PIT 확인까지만 완료.
-- [S8 (SM-G950N)](s8.md) — 이전 기록. Exynos dreamlte, Windows/Odin 기준. S7에 그대로 적용하지 말 것.
+- [S8 (SM-G950N)](s8/s8.md) — 이전 기록. Exynos dreamlte, Windows/Odin 기준. S7에 그대로 적용하지 말 것.
 
 ## 공통 원칙
 

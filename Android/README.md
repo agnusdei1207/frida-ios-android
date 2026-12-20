@@ -2,7 +2,7 @@
 
 안드로이드 앱을 Frida로 attach해서 외부 JavaScript를 주입하는 문서입니다. DIVA(Damn Insecure and Vulnerable App)를 예시로 씁니다. iOS basics와 같은 구조입니다.
 
-탈옥 후 frida-server를 올리고 확인하는 절차는 [basics](basics/README.md)에 정리했습니다. S8 루팅 절차는 [rooting](rooting/s8.md), 현재 S7 진행은 [rooting](rooting/s7/s7-g930s.md)에 있습니다.
+탈옥 후 frida-server를 올리고 확인하는 절차는 [basics](basics/README.md)에 정리했습니다. S8 루팅 절차는 [rooting](rooting/s8/s8.md), 현재 S7 진행은 [rooting](rooting/s7/s7-g930s.md)에 있습니다.
 
 실행 환경은 루트 [README](../README.md)의 실행 환경 항목입니다. basics 폴더에서 `python3`로 스크립트를 실행합니다. Android는 frida 17.5.2로 고정합니다. 17.6.0 이상은 삼성 Android 9에서 frida-server가 세그폴트로 죽는 회귀가 있습니다(`frida/frida#3715`). 버전 고정과 기기 서버 명령은 [frida](frida.md)에 복붙용으로 정리했습니다.
 
