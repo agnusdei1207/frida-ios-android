@@ -26,23 +26,48 @@ export PATH="/Users/pf/Library/Python/3.9/bin:$PATH"
 python3 -m pip install --user 'frida==17.5.2' 'frida-tools==14.5.2'
 ```
 
-시스템 `python3`로 러너를 실행하면 `ModuleNotFoundError: No module named 'frida'`가 납니다. 전역 설치가 빠졌으면 위 명령을 다시 실행하고 새 셸에서 확인합니다.
+러너는 `/usr/bin/python3`(3.9.6)로 실행함. 이 인터프리터에 frida 17.5.2가 있음. PATH의 `python3`가 다른 버전이면 `ModuleNotFoundError`가 남. 확인: `/usr/bin/python3 -c "import frida; print(frida.__version__)"`.
 
 Android 실행 예는 다음과 같습니다.
 
 ```
 cd ~/workspace/frida-ios-android/Android/basics
-python3 JSInjector_attach.py --script attach.js --pid 18554
+/usr/bin/python3 JSInjector_attach.py --script attach.js --pid 18554
 ```
 
-버전 확인은 아래 두 명령으로 합니다. Android는 `frida --version`과 `python3 -c "import frida; print(frida.__version__)"`가 17.5.2인지 봅니다. iOS는 pipx 경로를 직접 지정합니다. 기기의 frida-server도 각 플랫폼 클라이언트와 같은 버전으로 맞춥니다.
+버전 확인은 아래 두 명령으로 합니다. Android는 `frida --version`과 `/usr/bin/python3 -c "import frida; print(frida.__version__)"`가 17.5.2인지 봅니다. iOS는 pipx 경로를 직접 지정합니다. 기기의 frida-server도 각 플랫폼 클라이언트와 같은 버전으로 맞춥니다.
 
 ```
 frida --version
-python3 -c "import frida; print(frida.__version__)"
+/usr/bin/python3 -c "import frida; print(frida.__version__)"
 ```
 
 Android 서버 버전을 맞추는 명령은 `Android/frida.md`, iOS는 `ios/frida.md`에 있습니다. Android 쪽은 17.5.2에서 올리지 않습니다.
+
+S7에서 frida-server를 내려서 실행하고 PID를 확인해 attach하는 명령은 다음과 같음. 시리얼은 S7 기준이고 루트로 실행함.
+
+```
+cd ~/Downloads
+curl -L -o frida-server-17.5.2-android-arm64.xz "https://github.com/frida/frida/releases/download/17.5.2/frida-server-17.5.2-android-arm64.xz"
+xz -dk frida-server-17.5.2-android-arm64.xz
+adb -s ce10171ad14cbc1501 push frida-server-17.5.2-android-arm64 /data/local/tmp/
+adb -s ce10171ad14cbc1501 shell "su -c 'cd /data/local/tmp && chmod 755 ./frida-server-17.5.2-android-arm64 && nohup ./frida-server-17.5.2-android-arm64 >/data/local/tmp/frida-server.log 2>&1 &'"
+adb -s ce10171ad14cbc1501 shell 'su -c "ps -A -o pid,comm | grep frida"'
+```
+
+USB 기기가 여러 개면 `frida-ps -Uai`가 엉뚱한 기기를 잡을 수 있음. S7을 지정하면:
+
+```
+frida-ps -D ce10171ad14cbc1501 -ai
+```
+
+DIVA를 실행한 뒤 PID를 확인하고 attach함.
+
+```
+adb -s ce10171ad14cbc1501 shell 'su -c "pidof jakhar.aseem.diva"'
+cd ~/workspace/frida-ios-android/Android/basics
+/usr/bin/python3 JSInjector_attach.py --script attach.js --pid <PID> --device ce10171ad14cbc1501
+```
 
 ## 폴더 구조
 
