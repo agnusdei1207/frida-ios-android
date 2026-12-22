@@ -39,7 +39,7 @@
 10. 기기 Safari에서 https://github.com/opa334/Dopamine/releases 에 접속합니다. 15.8.8을 지원하는 릴리스(Dopamine 2.5 Beta4)의 Assets에서 Dopamine.tipa를 받습니다. 확인: Safari 다운로드 목록에서 완료.
 설치가 어려우면 Dopamine 앱 상단의 + → URL 입력창에 아래를 붙여넣어 설치합니다.
 
-```
+```text
 https://github.com/opa334/Dopamine/releases/download/2.5b4/Dopamine.tipa
 ```
 

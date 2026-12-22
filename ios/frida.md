@@ -4,7 +4,7 @@
 
 ## 변수
 
-```
+```bash
 HOST=192.168.2.3
 BUNDLE=com.example.app
 PID=689
@@ -15,7 +15,7 @@ SCRIPT=diagnose_all.js
 
 ## frida 최신으로
 
-```
+```bash
 pipx runpip frida-tools install --upgrade frida
 frida --version
 ```
@@ -26,7 +26,7 @@ frida --version
 
 기기는 Sileo에서 `frida --version`이 나온 버전과 같은 Frida 패키지를 설치합니다. 패키지를 올린 뒤 SSH로 서버를 다시 띄웁니다.
 
-```
+```bash
 ssh root@$HOST 'killall frida-server; /var/jb/usr/sbin/frida-server -l 0.0.0.0:27042 &'
 ssh root@$HOST 'ps aux | grep frida-server'
 nc -z -G 2 "$HOST" 27042
@@ -34,14 +34,14 @@ nc -z -G 2 "$HOST" 27042
 
 ## attach
 
-```
+```bash
 cd ~/workspace/frida-ios-android/ios/basics
 fridapy iOS_JSInjector_attach.py --script "$SCRIPT" --pid "$PID" --host "$HOST:27042"
 ```
 
 spawn은 bundle id로 실행합니다.
 
-```
+```bash
 fridapy iOS_JSInjector_spawn.py --script "$SCRIPT" --bundle "$BUNDLE" --host "$HOST:27042"
 ```
 

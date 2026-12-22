@@ -6,7 +6,7 @@ Frida로 요청이 어디서 만들어지는지 보고, Burp에서 요청과 응
 
 ## 1. 설정
 
-```
+```text
 LTE 라우터 ──USB(feth0)──> 맥 (인터넷 상류)
 맥 ──인터넷 공유(Wi-Fi, bridge100: 192.168.2.1)──> 아이폰(192.168.2.3)
                                                   └ SSH 22 / Burp 프록시 8080 / frida-server 27042
@@ -18,7 +18,7 @@ LTE 라우터 ──USB(feth0)──> 맥 (인터넷 상류)
 
 확인 (맥에서):
 
-```
+```bash
 ifconfig bridge100 | grep inet
 ping -c 2 192.168.2.3
 nc -z -G 2 192.168.2.3 27042
@@ -29,7 +29,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://192.168.2.1:8080/cert
 
 frida-server는 Cydia/Sileo에서 `https://build.frida.re` 소스의 `Frida` 패키지로 설치합니다. Frida 17.x는 iOS 서버 바이너리를 GitHub 릴리스에 올리지 않습니다. 기본 바인딩이 로컬이라 `-H`로는 붙지 않습니다. 아이폰의 SSH 세션에서 0.0.0.0으로 다시 띄웁니다.
 
-```
+```bash
 killall frida-server
 /var/jb/usr/sbin/frida-server -l 0.0.0.0:27042 &
 ```
@@ -38,7 +38,7 @@ killall frida-server
 
 `frida-ls-devices`에는 USB/로컬 기기만 나와서 네트워크로 붙인 아이폰은 보이지 않습니다. `-U`는 USB 전용이라 쓰지 않고, 네트워크는 `-H <주소>`로 지정합니다.
 
-```
+```bash
 frida-ps -H 192.168.2.3 -ai
 ```
 
@@ -56,7 +56,7 @@ CA는 Safari에서 `http://192.168.2.1:8080/cert`로 설치합니다. `http://bu
 
 pinning: 구글 앱은 인증서 고정이 있어서 CA만 설치하면 요청이 보이지 않을 수 있습니다.
 
-```
+```bash
 BUNDLE="com.example.app"
 objection -g "$BUNDLE" explore --startup-command "ios sslpinning disable"
 ```
@@ -71,7 +71,7 @@ objection -g "$BUNDLE" explore --startup-command "ios sslpinning disable"
 
 스폰: Frida가 앱을 직접 다시 실행합니다. 시작 코드와 초기화, 첫 네트워크 요청 때부터 훅이 붙습니다. 대신 로그인 세션 같은 상태는 초기화됩니다.
 
-```
+```bash
 cd ~/workspace/frida-ios-android
 BUNDLE="com.example.app"
 fridapy ios/basics/iOS_JSInjector_spawn.py --script ios/basics/diagnose_all.js --bundle "$BUNDLE" --host 192.168.2.3:27042
@@ -81,7 +81,7 @@ fridapy ios/basics/iOS_JSInjector_spawn.py --script ios/basics/diagnose_all.js -
 
 어태치: 이미 실행 중인 앱에 붙습니다. PID는 앱을 다시 실행할 때마다 바뀌므로 매번 확인합니다.
 
-```
+```bash
 cd ~/workspace/frida-ios-android
 HOST=192.168.2.3
 PID="689"
@@ -113,7 +113,7 @@ QUIC/UDP 트래픽은 Burp TCP 프록시에 잡히지 않을 수 있어서 Frida
 
 protobuf 응답이 깨져 보이는 건 TLS 복호화 실패가 아니라 바이너리 인코딩 때문입니다. `%3D%3D`는 URL 인코딩된 `==`이고 앞부분은 base64입니다. Burp에서 우클릭 → Send to Decoder → URL-decode → Base64-decode → Hex로 확인합니다. 또는 파일로 저장한 뒤:
 
-```
+```bash
 protoc --decode_raw < payload.bin
 ```
 

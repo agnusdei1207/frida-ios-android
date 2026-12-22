@@ -8,14 +8,14 @@ Burp → Brida → Frida 연결을 다음에 바로 재현할 수 있도록 정�
 
 Brida 콘솔에 아래 두 줄이 보이면 정상입니다.
 
-```
+```text
 Start Pyro server command: "$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" -i ".../bridaServicePyro.py" localhost 9999
 Pyro server started correctly
 ```
 
 확인 명령:
 
-```
+```bash
 lsof -nP -iTCP:9999 -sTCP:LISTEN
 # → Python ... TCP 127.0.0.1:9999 (LISTEN)
 ```
@@ -43,7 +43,7 @@ Use virtual env를 체크할 때의 대안:
 
 ## 3. 환경 구조
 
-```
+```text
 brew python3 = /opt/homebrew/bin/python3  (Python 3.15.2, 엔진/공용 창고)
    └─ pipx가 이 엔진으로 venv 생성: ~/Library/Application Support/pipx/venvs/frida-tools/
         ├─ frida        17.31.0
@@ -61,7 +61,7 @@ brew python3 = /opt/homebrew/bin/python3  (Python 3.15.2, 엔진/공용 창고)
 
 확인:
 
-```
+```bash
 "$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" -c "import frida, Pyro4; print(frida.__version__, Pyro4.__version__)"
 # → 17.31.0 4.82
 

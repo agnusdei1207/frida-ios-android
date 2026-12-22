@@ -52,7 +52,7 @@ Interceptor.attach(addr, {
 
 초기 진입부터 훅을 붙이려면 앱을 종료한 뒤 spawn으로 시작합니다. 번들 ID는 먼저 확인합니다.
 
-```zsh
+```bash
 frida-ps -H 192.168.2.3 -ai
 ```
 
