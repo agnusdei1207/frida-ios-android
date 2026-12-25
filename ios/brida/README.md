@@ -44,14 +44,14 @@ Use virtual env를 체크할 때의 대안:
 ## 3. 환경 구조
 
 ```text
-brew python3 = /opt/homebrew/bin/python3  (Python 3.15.2, 엔진/공용 창고)
+brew python3 = /opt/homebrew/bin/python3  (Python 3.15.3, 엔진/공용 창고)
    └─ pipx가 이 엔진으로 venv 생성: ~/Library/Application Support/pipx/venvs/frida-tools/
-        ├─ frida        17.31.0
-        ├─ frida-tools  14.13.2
+        ├─ frida        17.5.2
+        ├─ frida-tools  14.5.2
         └─ Pyro4         4.82   (pipx inject로 추가됨)
 ```
 
-위 버전 숫자는 당시 환경의 예시입니다. 실제 버전은 `frida --version`으로 확인합니다.
+위 숫자는 이 문서의 17.5.2 기준 예시입니다. 실제 버전은 `frida --version`으로 확인합니다.
 
 - 두 파이썬의 실행 바이너리는 같습니다(`python3.15` 심링크).
 - 다른 것은 `site-packages`뿐입니다.
@@ -63,7 +63,7 @@ brew python3 = /opt/homebrew/bin/python3  (Python 3.15.2, 엔진/공용 창고)
 
 ```bash
 "$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python" -c "import frida, Pyro4; print(frida.__version__, Pyro4.__version__)"
-# → 17.31.0 4.82
+# → 17.5.2 4.82
 
 /opt/homebrew/bin/python3 -c "import frida"   # ModuleNotFoundError (정상)
 ```
@@ -73,7 +73,7 @@ brew JDK `openjdk@25`는 설치돼 있지만 keg-only라 PATH에 없습니다. j
 ## 4. 트러블슈팅
 
 - `Cannot run program "/usr/bin/python": Exec failed, error: 2` — macOS에 `/usr/bin/python`이 없어서 발생합니다. Python binary path를 바꿉니다.
-- `ModuleNotFoundError: No module named 'frida'` (homebrew python3) — frida는 venv에만 설치되어 있습니다. venv python 경로로 바꿉니다.
+- `ModuleNotFoundError: No module named 'frida'` (맨 이름 `python3`가 Homebrew를 가리킬 때) — frida는 venv에만 설치되어 있습니다. `$HOME/Library/Application Support/pipx/venvs/frida-tools/bin/python`으로 바꿉니다.
 - 위 에러가 계속됨 — 경로를 Frida JS files folder에 넣은 경우입니다. Python binary path에 넣습니다.
 - `FileNotFoundError: [Errno 2] No such file or directory (os.getcwd() / Path.cwd())` — CWD(현재 작업 디렉터리)가 삭제된 상태에서 pip/pipx가 시작할 때 `getcwd()`를 호출해 발생합니다. `cd ~` 후 실행합니다.
 - `pyro4 is already installed ... Not modifying` — 이미 주입된 정상 상태입니다. 아무것도 하지 않습니다.

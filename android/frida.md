@@ -42,5 +42,5 @@ REPL을 끝내려면 Ctrl-D다. 종료해도 대상 앱은 계속 실행된다.
 - `unable to connect to remote frida-server` 또는 `need Gadget to attach on jailed android`가 나오면 frida-server 상태를 확인한다. 전자는 서버가 안 떠 있는 경우, 후자는 root로 떠 있지 않은(jailed) 경우일 수 있다. 위의 `ps` 확인 후 README의 서버 단계로 돌아가 root로 다시 띄웁니다. `frida-ps`가 되어도 spawn만 막힐 수 있다.
 - `unable to find process with name '<package>'`: attach 대상이 패키지명으로 해석된 경우다. PID나 프로세스 이름을 쓴다.
 - `No such file or directory ... script.js`: 파일명/경로 문제다. 현재 작업 폴더에서 정확한 파일명을 확인한다.
-- `ModuleNotFoundError: No module named 'frida'`: 러너 Python에 Frida가 없는 경우다. `/usr/bin/python3`나 올바른 환경을 쓴다.
-- `unable to detect RSD port`: USB에 아이폰이 같이 연결된 경우다. 분리하거나 `--device`로 시리얼을 넘긴다.
+- `ModuleNotFoundError: No module named 'frida'`: Python 래퍼를 쓸 때 그 인터프리터에 Frida가 없는 경우다. 기본 CLI는 Python을 거치지 않습니다. 래퍼를 쓸 때는 `/usr/bin/python3`(3.9.6)를 쓰고, 다른 인터프리터를 쓸 때는 그쪽에 frida 17.5.2가 있는지 확인합니다.
+- `unable to detect RSD port`: USB에 아이폰이 같이 연결된 경우다. 분리하거나 `-D`로 시리얼을 넘긴다.

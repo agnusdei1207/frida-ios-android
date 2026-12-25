@@ -8,6 +8,7 @@
 - [attach](basics/attach/attach.md) — 실행 중인 앱에 붙이기
 - [spawn](basics/spawn/spawn.md) — 앱을 스폰해서 시작 시점부터 개입하기
 - [frida](frida.md) — CLI/REPL/환경
+- [jadx](jadx/README.md) — APK 디컴파일과 jadx-gui 사용법
 
 ## 환경
 
@@ -20,5 +21,5 @@
 
 ## 다음 단계
 
-- attach/attach.js와 spawn/spawn.js에 후킹을 추가합니다. 같은 후킹을 비교하려면 시작 시점 차이를 봅니다.
+- `spawn/spawn.js`의 관찰 항목에 후킹을 추가하거나, `button-hooking/`의 버튼 스크립트로 특정 메서드를 후킹합니다. 같은 후킹을 비교하려면 시작 시점 차이를 봅니다.
 - 본인 기기에서 실습 목적으로만 사용합니다.

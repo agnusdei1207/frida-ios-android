@@ -45,4 +45,4 @@ spawn은 bundle id로 실행합니다.
 fridapy iOS_JSInjector_spawn.py --script "$SCRIPT" --bundle "$BUNDLE" --host "$HOST:27042"
 ```
 
-`ModuleNotFoundError: No module named 'frida'`는 시스템 `python3`로 실행했을 때 납니다. `nc`가 안 열리면 서버가 죽었거나 주소가 틀린 것입니다.
+`ModuleNotFoundError: No module named 'frida'`는 `/usr/bin/python3` 같은 시스템 python3로 실행했을 때 납니다. iOS는 `fridapy`나 pipx venv의 Python을 씁니다. `nc`가 안 열리면 서버가 죽었거나 주소가 틀린 것입니다.
