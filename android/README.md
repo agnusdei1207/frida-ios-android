@@ -1,0 +1,24 @@
+# android
+
+안드로이드 앱을 Frida로 후킹하는 문서. DIVA를 예시로 씁니다. attach는 실행 중인 앱에, spawn은 앱을 새로 띄워 시작 시점부터 개입합니다. 상세는 아래 방식별 문서에 있습니다.
+
+## 문서
+
+- [basics](basics/README.md) — frida-server/USB 공통 준비
+- [attach](basics/attach/attach.md) — 실행 중인 앱에 붙이기
+- [spawn](basics/spawn/spawn.md) — 앱을 스폰해서 시작 시점부터 개입하기
+- [frida](frida.md) — CLI/REPL/환경
+
+## 환경
+
+루트 [README](../README.md)의 실행 환경을 따릅니다. android는 frida 17.5.2로 고정하고, 17.6.0 이상은 삼성 android 9에서 frida-server 세그폴트 회귀가 있어 쓰지 않습니다(`frida/frida#3715`).
+
+## 방식 선택
+
+- attach: 이미 실행 중인 앱에 개입. 앱 상태를 유지하지만 초기 부팅/첫 요청은 놓칩니다.
+- spawn: 시작 시점을 잡거나 반복 관측. 앱 프로세스가 새로 뜨며, 실행 중인 앱은 먼저 종료합니다.
+
+## 다음 단계
+
+- attach/attach.js와 spawn/spawn.js에 후킹을 추가합니다. 같은 후킹을 비교하려면 시작 시점 차이를 봅니다.
+- 본인 기기에서 실습 목적으로만 사용합니다.

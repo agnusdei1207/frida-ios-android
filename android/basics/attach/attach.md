@@ -22,7 +22,7 @@ adb -s ce10171ad14cbc1501 shell 'su -c "pidof jakhar.aseem.diva"'
 basics 폴더에서 attach 러너를 실행합니다.
 
 ```bash
-cd ~/workspace/frida-ios-android/Android/basics
+cd ~/workspace/frida-ios-android/android/basics
 /usr/bin/python3 JSInjector_attach.py --script attach/attach.js --pid <PID> --device ce10171ad14cbc1501
 ```
 
@@ -32,7 +32,7 @@ cd ~/workspace/frida-ios-android/Android/basics
 
 ## 확인과 문제
 - `Attach Complete`는 주입 경로가 살아 있는지 확인하는 최소 확인입니다. 이후 후킹을 추가하면 여기서 확장합니다.
-- `need Gadget to attach on jailed Android` 또는 `frida.ServerNotRunningError: unable to connect to remote frida-server: closed`가 나오면 기기에서 frida-server가 떠 있지 않거나 엉뚱한 USB 기기를 잡은 것입니다. 서버 확인은 아래 명령으로 합니다.
+- `need Gadget to attach on jailed android` 또는 `frida.ServerNotRunningError: unable to connect to remote frida-server: closed`가 나오면 기기에서 frida-server가 떠 있지 않거나 엉뚱한 USB 기기를 잡은 것입니다. 서버 확인은 아래 명령으로 합니다.
 
 ```bash
 adb -s ce10171ad14cbc1501 shell 'su -c "ps -A -o pid,comm | grep frida"'
@@ -40,11 +40,11 @@ adb -s ce10171ad14cbc1501 shell 'su -c "ps -A -o pid,comm | grep frida"'
 
 서버가 없으면 [basics](../README.md)의 서버 단계로 돌아갑니다. 기기가 여러 개면 `--device`로 S7 시리얼을 넘깁니다.
 
-- `unable to detect RSD port`가 나오면 USB에 아이폰이 같이 연결돼 러너가 아이폰을 먼저 잡은 것입니다. 아이폰을 분리하거나 `--device`로 Android 시리얼을 넘깁니다.
+- `unable to detect RSD port`가 나오면 USB에 아이폰이 같이 연결돼 러너가 아이폰을 먼저 잡은 것입니다. 아이폰을 분리하거나 `--device`로 android 시리얼을 넘깁니다.
 - `ModuleNotFoundError: No module named 'frida'`가 나오면 러너가 다른 Python을 보고 있습니다. 확인은 아래 명령으로 합니다.
 
 ```bash
 /usr/bin/python3 -c "import frida; print(frida.__version__)"
 ```
 
-- 클라이언트와 기기 서버 버전이 다르면 스크립트 로드에서 실패할 수 있습니다. 둘 다 17.5.2로 맞춥니다. 17.6.0 이상은 삼성 Android 9에서 서버 세그폴트 회귀가 있어 올리지 않습니다(`frida/frida#3715`).
+- 클라이언트와 기기 서버 버전이 다르면 스크립트 로드에서 실패할 수 있습니다. 둘 다 17.5.2로 맞춥니다. 17.6.0 이상은 삼성 android 9에서 서버 세그폴트 회귀가 있어 올리지 않습니다(`frida/frida#3715`).

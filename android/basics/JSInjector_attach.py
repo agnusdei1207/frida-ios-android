@@ -9,7 +9,6 @@ def on_message(message, data):
     # Print messages sent by the JS script, and errors with their stack.
     print(message["payload"] if message["type"] == "send" else message["stack"])
 
-
 def main():
     parser = argparse.ArgumentParser()
     # JS file to inject and the id of the running target process.
