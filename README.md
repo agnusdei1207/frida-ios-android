@@ -10,6 +10,7 @@
 - 명령어는 한 줄로 씁니다. 줄바꿈용 역슬래시를 붙이지 않습니다.
 - 이 규칙은 저장소의 모든 `.md` 파일에 적용합니다.
 - 플랫폼 폴더와 경로는 소문자로 씁니다(예: `android`, `ios`).
+- Code comments in `.js` and `.py` files are in English. User-facing strings and argparse help in those files are also English. Documentation and chat can be Korean.
 
 ## 지도
 

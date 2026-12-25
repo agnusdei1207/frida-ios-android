@@ -29,8 +29,8 @@ def get_remote_device(host):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--script", required=True)
-    parser.add_argument("--bundle", default="com.google.ios.youtube", help="spawn할 앱 번들 ID")
-    parser.add_argument("--host", default="192.168.2.3:27042", help="frida-server 주소")
+    parser.add_argument("--bundle", default="com.google.ios.youtube", help="bundle ID of the app to spawn")
+    parser.add_argument("--host", default="192.168.2.3:27042", help="frida-server address")
     args = parser.parse_args()
 
     device = get_remote_device(args.host)

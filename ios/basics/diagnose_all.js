@@ -1,6 +1,6 @@
 // diagnose_all.js
-// 리콘 + WKWebView + JS 브릿지 + 네이티브 HTTP 를 한 파일로 관찰.
-// 요청을 수정하지 않고 로그만 보냄.
+// Reconnaissance + WKWebView + JS bridge + native HTTP in one file.
+// Observe only; do not modify requests.
 
 function sendErr(tag, e) {
   try { send(tag + " err=" + e); } catch (_) {}
@@ -36,7 +36,7 @@ function hookMethod(clsName, sel, tag, fn) {
   } catch (e) { sendErr(tag, e); }
 }
 
-// ---------- 1. 리콘 ----------
+// ---------- 1. Reconnaissance ----------
 send("pid=" + Process.id + " arch=" + Process.arch);
 const mods = Process.enumerateModules().map(m => m.name);
 send("main=" + mods[0]);
@@ -49,7 +49,7 @@ send("CAPBridge=" + !!ObjC.classes.CAPBridge);
 send("CAPViewController=" + !!ObjC.classes.CAPViewController);
 send("CDVViewController=" + !!ObjC.classes.CDVViewController);
 
-// ---------- 2. 요청 출력 공통 ----------
+// ---------- 2. Common request logging ----------
 function dumpRequest(req, tag) {
   send(tag + " " + desc(req.HTTPMethod()) + " " + desc(req.URL()));
   try {
@@ -71,7 +71,7 @@ hookMethod("WKWebView", "- evaluateJavaScript:completionHandler:", "WebView.eval
   send("WebView.evalJS " + js.slice(0, 300));
 });
 
-// ---------- 4. JS <-> native 브릿지 ----------
+// ---------- 4. JS <-> native bridge ----------
 const msgSel = "- userContentController:didReceiveScriptMessage:";
 
 function dumpScriptMessage(args, tag) {
@@ -106,7 +106,7 @@ hookMethod("WKUserContentController", "- addScriptMessageHandler:name:", "Bridge
   attachMessageHandler(handler, "Bridge.msg(dyn)");
 });
 
-// 알려진 브릿지 클래스만 조용히 훅 (전체 클래스 스캔은 앱 crash 유발 가능)
+// Hook only known bridge classes quietly; scanning all classes can crash the app.
 for (const clsName of ["CAPBridge", "CDVViewController"]) {
   if (ObjC.classes[clsName]) {
     hookMethod(clsName, msgSel, "Bridge.msg:" + clsName, args =>
@@ -114,10 +114,10 @@ for (const clsName of ["CAPBridge", "CDVViewController"]) {
   }
 }
 
-// ---------- 5. 네이티브 HTTP ----------
+// ---------- 5. Native HTTP ----------
 hookMethod("NSURLSession", "- dataTaskWithRequest:completionHandler:", "URLSession", args =>
   dumpRequest(new ObjC.Object(args[2]), "URLSession"));
 hookMethod("NSURLSession", "- dataTaskWithRequest:", "URLSession", args =>
   dumpRequest(new ObjC.Object(args[2]), "URLSession"));
 
-send("=== ready: 이제 앱을 조작하세요 ===");
+send("=== ready: interact with the app ===");

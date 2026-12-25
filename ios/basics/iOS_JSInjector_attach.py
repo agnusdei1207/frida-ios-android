@@ -30,7 +30,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--script", required=True)
     parser.add_argument("--pid", required=True, type=int)
-    parser.add_argument("--host", default="192.168.2.3:27042", help="frida-server 주소")
+    parser.add_argument("--host", default="192.168.2.3:27042", help="frida-server address")
     args = parser.parse_args()
 
     session = get_remote_device(args.host).attach(args.pid)
