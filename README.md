@@ -34,4 +34,4 @@ android는 frida 17.5.2로 고정합니다. 17.6.0 이상은 삼성 android 9에
 
 ## 폴더 구조
 
-`android`와 `ios`는 대칭 구조입니다. android `basics`는 `attach/`와 `spawn/`에 스크립트와 문서를 두고, iOS `basics`는 파일 목록으로 둡니다. `android/jadx`는 APK 디컴파일 문서입니다. 루트에는 README와 공통 규칙만 둡니다.
+`android`와 `ios`는 대칭 구조입니다. android `basics`는 `attach/`, `spawn/`, `button-hooking/`, `jni-hook/`, `ssl-pinning/`에 스크립트와 문서를, `cutter/`에 디스어셈블리 읽기 문서를 두고, iOS `basics`는 파일 목록으로 둡니다. `android/jadx`는 APK(Android Application Package) 디컴파일 문서입니다. 루트에는 README와 공통 규칙만 둡니다.

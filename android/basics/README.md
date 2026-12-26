@@ -70,3 +70,5 @@ adb shell 'su -c "ps -A -o pid,comm | grep frida"'
 
 ## 예시
 - [button hooking](button-hooking/README.md) — jadx로 확인한 `HardcodeActivity.access` 후킹
+- [JNI delayed hook](jni-hook/README.md) — DIVA 앱의 `libdivajni.so` 로드 후 네이티브 export 지연 후킹
+- [SSL(Secure Sockets Layer) Pinning 우회](ssl-pinning/README.md) — Pin 고정, Frida Re-Pinning 핵심 코드, Code Patch 요약
