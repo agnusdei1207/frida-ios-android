@@ -14,7 +14,8 @@
 - [brida](brida/README.md) — Burp Brida/Frida 설정
 - [cutter](cutter/README.md) — Cutter 디스어셈블리 읽기
 - [jadx](jadx/README.md) — APK 디컴파일과 jadx-gui 사용법
-- [apk-tools](apk-tools.md) — JADX, Apktool, Smali, 서명, Ghidra/IDA 정리
+- [android-tool-guide](android-tool-guide.md) — JADX, Apktool, Smali, 서명, Ghidra/Cutter 정리
+- [burp-suite](burp-suite/README.md) — 루트 기기에서 tcpdump 캡처/mitm relay/Burp Suite 연결
 - [rooting](rooting/README.md) — 기기별 루팅 기록
 
 ## 환경

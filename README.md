@@ -8,8 +8,13 @@
 - 코드 펜스에는 언어를 붙입니다. 일반 셸 명령은 `bash`, zsh 설정이나 zsh 전용 예시는 `zsh`, Python 코드는 `python`, JavaScript는 `js`, Windows PowerShell은 `powershell`, 명령이나 코드가 아닌 출력·설명은 `text`로 씁니다.
 - `sh` 대신 `bash`를 쓰고, 셸 설정은 파일 형식에 맞는 셸(`zsh` 등)로 표시합니다.
 - 명령어는 한 줄로 씁니다. 줄바꿈용 역슬래시를 붙이지 않습니다.
+- 영문 용어의 한글 발음 표기를 괄호에 넣거나 본문에 쓰지 않습니다. 영어 용어를 한글로 읽어 적은 형태도 금지하며, 용어는 원래 표기 그대로 씁니다.
+- 설명에서는 약어를 첫 사용 시 영문 풀네임과 함께 씁니다(예: Android Runtime(ART)). 약어의 한글 발음 표기는 쓰지 않습니다.
+- 명령어/코드 블록에는 약어 풀네임 설명을 넣지 않고 실제 명령만 씁니다.
 - 이 규칙은 저장소의 모든 `.md` 파일에 적용합니다.
+- 문서 설명은 간결하게 씁니다. 같은 내용을 반복하거나 장황하게 늘리지 않습니다.
 - 플랫폼 폴더와 경로는 소문자로 씁니다(예: `android`, `ios`).
+- 폴더와 파일명은 영문 소문자와 하이픈을 기본으로 씁니다(예: `android`, `burp-suite`).
 - Code comments in `.js` and `.py` files are in English. User-facing strings and argparse help in those files are also English. Documentation and chat can be Korean.
 
 ## 지도
@@ -21,7 +26,8 @@
 - [brida](android/brida/README.md) — Burp Brida/Frida 설정
 - [button-hooking](android/button-hooking/README.md), [jni-hook](android/jni-hook/README.md), [ssl-pinning](android/ssl-pinning/README.md) — 후킹/우회 예시
 - [jadx](android/jadx/README.md) — 안드로이드 앱 디컴파일과 jadx-gui 사용법
-- [apk-tools](android/apk-tools.md) — APK 빌드/해체와 JADX, Apktool, Smali, 서명, Ghidra/IDA 정리
+- [android-tool-guide](android/android-tool-guide.md) — APK 빌드/해체와 JADX, Apktool, Smali, 서명, Ghidra/Cutter 정리
+- [burp-suite](android/burp-suite/README.md) — 루트 기기에서 tcpdump 캡처/mitm relay/Burp Suite 연결
 - [ios](ios/README.md) — iOS 인덱스
 - [ios/basics](ios/basics/README.md) — iOS 네트워크/Frida/Burp 튜토리얼
 
