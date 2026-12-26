@@ -51,7 +51,7 @@ jadx -d /path/to/output /path/to/app.apk
 1. APK를 `jadx-gui`로 엽니다.
 2. `Ctrl+Shift+F`로 앱 화면에 보이는 문자열이나 서버 주소를 검색합니다.
 3. 결과에서 클래스를 열고, 심볼에서 `X`로 호출 위치를 따라갑니다.
-4. 확인한 클래스나 메서드 이름을 Frida 훅에 씁니다. 실행 방법은 [attach/attach.md](../basics/attach/attach.md)와 [spawn/spawn.md](../basics/spawn/spawn.md)를 봅니다.
+4. 확인한 클래스나 메서드 이름을 Frida 훅에 씁니다. 실행 방법은 [attach/attach.md](../attach/attach.md)와 [spawn/spawn.md](../spawn/spawn.md)를 봅니다.
 
 ## 화면 예시
 

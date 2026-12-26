@@ -1,6 +1,6 @@
 # button hooking
 
-이 폴더의 `button.js` 하나로 `HardcodeActivity.access`를 후킹한다. 스폰과 어태치 모두 같은 파일을 쓰고, 차이는 Frida 실행 방식뿐이다. 대상 클래스와 메서드는 jadx의 코드 화면과 전체 검색 결과에서 확인한다. jadx 사용법은 [jadx](../../jadx/README.md)를 보고, 실행 흐름은 [attach](../attach/attach.md)와 [spawn](../spawn/spawn.md)를 본다.
+이 폴더의 `button.js` 하나로 `HardcodeActivity.access`를 후킹한다. 스폰과 어태치 모두 같은 파일을 쓰고, 차이는 Frida 실행 방식뿐이다. 대상 클래스와 메서드는 jadx의 코드 화면과 전체 검색 결과에서 확인한다. jadx 사용법은 [jadx](../jadx/README.md)를 보고, 실행 흐름은 [attach](../attach/attach.md)와 [spawn](../spawn/spawn.md)를 본다.
 
 ## 후킹 대상
 

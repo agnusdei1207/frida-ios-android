@@ -1,6 +1,6 @@
-# android basics
+# frida-server 준비
 
-루팅된 기기에서 frida-server를 올리고 USB로 호스트가 붙는지 확인하는 공통 절차입니다. 앱 사용법은 [attach](attach/attach.md)와 [spawn](spawn/spawn.md)에 각각 있습니다. 이 폴더의 `attach/JSInjector_attach.py`와 `spawn/JSInjector_spawn.py`는 선택 사항인 Python 래퍼입니다. 기본 문서는 frida CLI를 씁니다.
+루팅된 기기에서 frida-server를 올리고 USB로 호스트가 붙는지 확인하는 공통 절차입니다. 앱 사용법은 [attach](attach/attach.md)와 [spawn](spawn/spawn.md)에 각각 있습니다. `attach/JSInjector_attach.py`와 `spawn/JSInjector_spawn.py`는 선택 사항인 Python 래퍼입니다. 기본 문서는 frida CLI를 씁니다.
 
 실행 환경은 루트 [README](../README.md)의 실행 환경 항목을 따릅니다. android는 frida 17.5.2로 고정하고 CLI와 `/usr/bin/python3` 바인딩을 같은 버전으로 씁니다. 17.6.0 이상은 삼성 android 9에서 frida-server가 세그폴트로 죽는 회귀가 있어 올리지 않습니다(`frida/frida#3715`).
 

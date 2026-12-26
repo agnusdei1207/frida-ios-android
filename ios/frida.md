@@ -1,6 +1,6 @@
 # iOS Frida 명령
 
-복붙해서 쓰는 명령입니다. 바뀔 수 있는 값은 변수로 뺐고, 버전은 숫자를 쓰지 않고 `frida --version`에서 가져옵니다. `fridapy` alias와 실행 환경은 루트 [README](../README.md)의 실행 환경 항목입니다.
+복붙해서 쓰는 명령입니다. 바뀔 수 있는 값은 변수로 뺐고, 버전은 숫자를 쓰지 않고 `frida --version`에서 가져옵니다. `fridapy` alias(`/usr/bin/python3`)와 실행 환경은 루트 [README](../README.md)의 실행 환경 항목입니다.
 
 ## 변수
 
@@ -13,14 +13,18 @@ SCRIPT=diagnose_all.js
 
 `BUNDLE`과 `PID`는 `frida-ps -H "$HOST:27042" -ai`로 확인합니다.
 
-## frida 최신으로
+## frida 버전
 
 ```bash
-pipx runpip frida-tools install --upgrade frida
+/usr/bin/python3 -c "import frida; print(frida.__version__)"
 frida --version
 ```
 
-`pipx upgrade frida-tools`는 frida-tools가 이미 최신이면 frida를 건드리지 않습니다. venv 안의 frida를 올리려면 `runpip`을 씁니다.
+둘 다 17.5.2여야 합니다. 버전을 바꿀 때도 17.5.2로 고정합니다.
+
+```bash
+/usr/bin/python3 -m pip install --user frida==17.5.2
+```
 
 ## 기기 서버 재시작
 
@@ -45,4 +49,4 @@ spawn은 bundle id로 실행합니다.
 fridapy iOS_JSInjector_spawn.py --script "$SCRIPT" --bundle "$BUNDLE" --host "$HOST:27042"
 ```
 
-`ModuleNotFoundError: No module named 'frida'`는 `/usr/bin/python3` 같은 시스템 python3로 실행했을 때 납니다. iOS는 `fridapy`나 pipx venv의 Python을 씁니다. `nc`가 안 열리면 서버가 죽었거나 주소가 틀린 것입니다.
+`ModuleNotFoundError: No module named 'frida'`는 `python3`를 Homebrew 경로로 실행했을 때 납니다. `/usr/bin/python3`나 `fridapy`를 씁니다. `nc`가 안 열리면 서버가 죽었거나 주소가 틀린 것입니다.

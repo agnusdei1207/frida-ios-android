@@ -15,16 +15,19 @@
 ## 지도
 
 - [android](android/README.md) — Android 인덱스/환경
-- [android/basics](android/basics/README.md) — frida-server/USB 공통 준비
+- [android/frida-server.md](android/frida-server.md) — frida-server/USB 공통 준비
 - [android/frida.md](android/frida.md) — Frida 명령줄/대화형 환경/실행
-- [attach](android/basics/attach/attach.md), [spawn](android/basics/spawn/spawn.md) — 방식별 절차
+- [attach](android/attach/attach.md), [spawn](android/spawn/spawn.md) — 방식별 절차
+- [brida](android/brida/README.md) — Burp Brida/Frida 설정
+- [button-hooking](android/button-hooking/README.md), [jni-hook](android/jni-hook/README.md), [ssl-pinning](android/ssl-pinning/README.md) — 후킹/우회 예시
 - [jadx](android/jadx/README.md) — 안드로이드 앱 디컴파일과 jadx-gui 사용법
+- [apk-tools](android/apk-tools.md) — APK 빌드/해체와 JADX, Apktool, Smali, 서명, Ghidra/IDA 정리
 - [ios](ios/README.md) — iOS 인덱스
 - [ios/basics](ios/basics/README.md) — iOS 네트워크/Frida/Burp 튜토리얼
 
 ## 실행 환경
 
-iOS용 Frida CLI와 Python 바인딩은 pipx venv에 있고 `fridapy` alias는 그 Python을 가리킵니다. android는 전역 site-packages의 frida 17.5.2를 씁니다. PATH에 `/Users/pf/Library/Python/3.9/bin`이 먼저라서 `frida`/`frida-ps` CLI도 17.5.2를 씁니다. Android는 frida CLI로 스폰/어태치하고, 필요하면 선택 러너 `/usr/bin/python3`(3.9.6)의 `android/basics/attach/JSInjector_attach.py`와 `android/basics/spawn/JSInjector_spawn.py`를 씁니다. `python3`라는 이름은 zsh 로그인 셸에서 Homebrew 3.15를 잡을 수 있고 그쪽에는 frida가 없으므로, Frida 러너에는 절대 경로를 씁니다. Frida는 Android와 iOS 모두 17.5.2로 맞추고, 버전별 분기는 두지 않습니다. 상세 설치와 서버 업로드는 [android/README](android/README.md), [android/basics/README](android/basics/README.md)를 봅니다.
+android와 iOS 모두 `/usr/bin/python3`(3.9.6)와 user site-packages(`~/Library/Python/3.9/lib/python/site-packages`)의 frida 17.5.2, frida-tools 14.5.2, Pyro4 4.82를 씁니다. `fridapy` alias도 `/usr/bin/python3`를 가리킵니다. PATH에 `/Users/pf/Library/Python/3.9/bin`이 먼저라서 `frida`/`frida-ps` CLI도 17.5.2를 씁니다. Android는 frida CLI로 스폰/어태치하고, 필요하면 선택 러너 `/usr/bin/python3`(3.9.6)의 `android/attach/JSInjector_attach.py`와 `android/spawn/JSInjector_spawn.py`를 씁니다. `python3`라는 이름은 zsh 로그인 셸에서 Homebrew 3.15를 잡을 수 있고 그쪽에는 frida가 없으므로, Frida 러너에는 절대 경로를 씁니다. Frida는 Android와 iOS 모두 17.5.2로 맞추고, 버전별 분기는 두지 않습니다. 상세 설치와 서버 업로드는 [android/README](android/README.md), [android/frida-server.md](android/frida-server.md)를 봅니다.
 
 android는 frida 17.5.2로 고정합니다. 17.6.0 이상은 삼성 android 9에서 frida-server 세그폴트 회귀가 있어 쓰지 않습니다(`frida/frida#3715`). iOS도 같은 17.5.2를 씁니다.
 
@@ -34,4 +37,4 @@ android는 frida 17.5.2로 고정합니다. 17.6.0 이상은 삼성 android 9에
 
 ## 폴더 구조
 
-`android`와 `ios`는 대칭 구조입니다. android `basics`는 `attach/`, `spawn/`, `button-hooking/`, `jni-hook/`, `ssl-pinning/`에 스크립트와 문서를, `cutter/`에 디스어셈블리 읽기 문서를 두고, iOS `basics`는 파일 목록으로 둡니다. `android/jadx`는 APK(Android Application Package) 디컴파일 문서입니다. 루트에는 README와 공통 규칙만 둡니다.
+`android`는 `attach/`, `spawn/`, `button-hooking/`, `jni-hook/`, `ssl-pinning/`, `brida/`, `cutter/`, `jadx/`, `rooting/`을 루트에 플랫하게 두고, iOS는 `basics/` 아래에 문서와 스크립트를 둡니다. `android/jadx`는 APK(Android Application Package) 디컴파일 문서입니다. 루트에는 README와 공통 규칙만 둡니다.

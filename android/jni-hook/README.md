@@ -9,7 +9,7 @@ DIVA 앱에서 `libdivajni.so`가 나중에 로드되는 시점에 JNI(Java Nati
 
 ## 환경
 
-frida-server가 기기에 떠 있고 USB(Universal Serial Bus, 범용 직렬 버스) 디버깅이 승인된 상태에서 실행합니다. 공통 준비는 [basics](../README.md)를 봅니다. frida 17.5.2 기준이며, 17.6.0 이상은 삼성 Android 9 세그폴트 회귀가 있어 올리지 않습니다.
+frida-server가 기기에 떠 있고 USB(Universal Serial Bus, 범용 직렬 버스) 디버깅이 승인된 상태에서 실행합니다. 공통 준비는 [frida-server](../frida-server.md)를 봅니다. frida 17.5.2 기준이며, 17.6.0 이상은 삼성 Android 9 세그폴트 회귀가 있어 올리지 않습니다.
 
 ## 실행
 
@@ -22,7 +22,7 @@ adb -s ce10171ad14cbc1501 shell 'su -c "pidof jakhar.aseem.diva"'
 2. 로드 전 모듈을 확인한 뒤, 앱에서 `Hardcoding Issues Part 2`를 열고 다시 확인합니다.
 
 ```bash
-cd ~/workspace/frida-ios-android/android/basics/jni-hook
+cd ~/workspace/frida-ios-android/android/jni-hook
 frida -D ce10171ad14cbc1501 -p 30983 -l list_modules.js
 ```
 

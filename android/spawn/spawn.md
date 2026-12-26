@@ -27,10 +27,10 @@ adb -s ce10171ad14cbc1501 shell am force-stop jakhar.aseem.diva
 
 `-s`는 기기 시리얼 지정이고, 시리얼은 기기마다 다르니 `adb devices` 값으로 바꿉니다.
 
-basics 폴더에서 스폰합니다. `-D`(`--device`)는 기기 ID, `-f`(`--file`)는 spawn, `-l`(`--load`)은 스크립트 로드입니다.
+android 폴더에서 스폰합니다. `-D`(`--device`)는 기기 ID, `-f`(`--file`)는 spawn, `-l`(`--load`)은 스크립트 로드입니다.
 
 ```bash
-cd ~/workspace/frida-ios-android/android/basics
+cd ~/workspace/frida-ios-android/android
 frida -D ce10171ad14cbc1501 -f jakhar.aseem.diva -l spawn/spawn.js
 ```
 
@@ -39,7 +39,7 @@ frida -D ce10171ad14cbc1501 -f jakhar.aseem.diva -l spawn/spawn.js
 그 PID에 다른 스크립트를 더 붙이려면 attach로 실행합니다.
 
 ```bash
-cd ~/workspace/frida-ios-android/android/basics
+cd ~/workspace/frida-ios-android/android
 frida -D ce10171ad14cbc1501 -p 30983 -l attach/attach.js
 ```
 
@@ -50,7 +50,7 @@ frida -D ce10171ad14cbc1501 -p 30983 -l attach/attach.js
 기본은 위 CLI 명령이다. `spawn/JSInjector_spawn.py`는 같은 스폰 일을 하는 선택 래퍼다. 이 래퍼는 `frida -f`를 호출하는 얇은 파이썬 스크립트고, `--package`가 필수이며 PID는 받지 않는다.
 
 ```bash
-cd ~/workspace/frida-ios-android/android/basics
+cd ~/workspace/frida-ios-android/android
 /usr/bin/python3 spawn/JSInjector_spawn.py --script spawn/spawn.js --package jakhar.aseem.diva --device ce10171ad14cbc1501
 ```
 

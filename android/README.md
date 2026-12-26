@@ -1,14 +1,21 @@
 # android
 
-안드로이드 앱을 Frida로 후킹하는 문서. DIVA를 예시로 씁니다. attach는 실행 중인 앱에, spawn은 앱을 새로 띄워 시작 시점부터 개입합니다. 상세는 아래 방식별 문서에 있습니다.
+안드로이드 앱을 Frida로 후킹하는 문서. DIVA를 예시로 씁니다. attach는 실행 중인 앱에, spawn은 앱을 새로 띄워 시작 시점부터 개입합니다.
 
 ## 문서
 
-- [basics](basics/README.md) — frida-server/USB 공통 준비
-- [attach](basics/attach/attach.md) — 실행 중인 앱에 붙이기
-- [spawn](basics/spawn/spawn.md) — 앱을 스폰해서 시작 시점부터 개입하기
+- [frida-server](frida-server.md) — frida-server/USB 공통 준비
+- [attach](attach/attach.md) — 실행 중인 앱에 붙이기
+- [spawn](spawn/spawn.md) — 앱을 스폰해서 시작 시점부터 개입하기
 - [frida](frida.md) — CLI/REPL/환경
+- [button-hooking](button-hooking/README.md) — `HardcodeActivity.access` 버튼 후킹
+- [jni-hook](jni-hook/README.md) — `libdivajni.so` 로드 후 JNI export 지연 후킹
+- [ssl-pinning](ssl-pinning/README.md) — SSL Pinning 우회 핵심 코드
+- [brida](brida/README.md) — Burp Brida/Frida 설정
+- [cutter](cutter/README.md) — Cutter 디스어셈블리 읽기
 - [jadx](jadx/README.md) — APK 디컴파일과 jadx-gui 사용법
+- [apk-tools](apk-tools.md) — JADX, Apktool, Smali, 서명, Ghidra/IDA 정리
+- [rooting](rooting/README.md) — 기기별 루팅 기록
 
 ## 환경
 

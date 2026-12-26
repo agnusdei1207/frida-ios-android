@@ -12,7 +12,7 @@ SSL Pinning은 TLS(Transport Layer Security) 핸드셰이크에서 앱에 고정
 frida-server와 USB 디버깅이 준비된 상태에서 `SSLContext.init` 호출 전에 스크립트를 붙인다.
 
 ```bash
-cd ~/workspace/frida-ios-android/android/basics/ssl-pinning
+cd ~/workspace/frida-ios-android/android/ssl-pinning
 frida -D ce10171ad14cbc1501 -p 30983 -l re_pin.js
 ```
 
